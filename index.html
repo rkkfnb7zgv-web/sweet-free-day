@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sweet Free Day">
+<meta name="theme-color" content="#f5ede0">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23f5ede0'/><text x='90' y='118' font-size='90' text-anchor='middle' font-family='Georgia'>🍋</text></svg>">
+<title>Sweet Free Day</title>
+<style>
+:root {
+  --bg: #f5ede0;
+  --bg-soft: #ebe0cf;
+  --ink: #2a2417;
+  --ink-soft: #6b5d44;
+  --ink-faint: #b5a78b;
+  --line: #d8c9ad;
+  --citrus: #e8a317;
+  --citrus-soft: #f3d180;
+  --citrus-deep: #b8780a;
+  --leaf: #5a7a3a;
+  --leaf-soft: #c3d29c;
+  --crimson: #9c3b2a;
+  --paper: #fbf6ec;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Iowan Old Style', 'Palatino', Georgia, serif;
+  min-height: 100vh;
+  overscroll-behavior: none;
+}
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(232,163,23,0.12), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 10% 100%, rgba(90,122,58,0.10), transparent 60%),
+    var(--bg);
+  padding: 24px 20px 100px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.grain {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0 0.09 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 100;
+}
+header {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+.eyebrow {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+h1 {
+  font-family: 'Didot', 'Bodoni 72', 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 38px;
+  line-height: 1;
+  margin: 0 0 4px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+h1 .amp {
+  font-style: italic;
+  color: var(--citrus-deep);
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* Stats card */
+.stats {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 18px 16px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 4px 16px rgba(184,120,10,0.06);
+  position: relative;
+}
+.stats::before, .stats::after {
+  content: ''; position: absolute;
+  width: 8px; height: 8px;
+  border: 1px solid var(--citrus-deep);
+}
+.stats::before { top: -4px; left: -4px; border-right: none; border-bottom: none; }
+.stats::after { bottom: -4px; right: -4px; border-left: none; border-top: none; }
+.stat { text-align: center; }
+.stat-value {
+  font-family: 'Didot', 'Bodoni 72', Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--citrus-deep);
+  font-weight: 400;
+}
+.stat-label {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.stat-divider {
+  background: var(--line);
+  height: 32px;
+  width: 1px;
+}
+
+/* Month nav */
+.month-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.month-title {
+  font-family: 'Didot', 'Bodoni 72', Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink);
+}
+.month-title .yr {
+  color: var(--ink-faint);
+  font-style: normal;
+  font-size: 16px;
+  margin-left: 4px;
+}
+.nav-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-family: Georgia, serif;
+}
+.nav-btn:active { transform: scale(0.92); background: var(--bg-soft); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* Calendar */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.weekday {
+  text-align: center;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 4px 0;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  font-family: 'Didot', 'Bodoni 72', Georgia, serif;
+  font-size: 17px;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  background: transparent;
+  user-select: none;
+}
+.day.empty { cursor: default; pointer-events: none; }
+.day.future { color: var(--ink-faint); cursor: not-allowed; }
+.day.future:active { transform: none; }
+.day.today {
+  border-color: var(--ink-soft);
+  font-weight: 500;
+}
+.day.clear {
+  background: radial-gradient(circle at 35% 30%, var(--citrus-soft), var(--citrus));
+  color: var(--ink);
+  border-color: var(--citrus-deep);
+  box-shadow: 0 2px 6px rgba(184,120,10,0.25), inset 0 -3px 6px rgba(184,120,10,0.2);
+  font-weight: 500;
+}
+.day.had {
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  border-color: var(--line);
+  text-decoration: line-through;
+  text-decoration-color: var(--crimson);
+  text-decoration-thickness: 1.5px;
+}
+.day:active:not(.empty):not(.future) {
+  transform: scale(0.88);
+}
+.day-glyph {
+  position: absolute;
+  bottom: 4px;
+  font-size: 9px;
+  line-height: 1;
+}
+.day.clear .day-glyph { color: var(--citrus-deep); }
+
+/* Legend */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.legend-dot.clear {
+  background: radial-gradient(circle at 35% 30%, var(--citrus-soft), var(--citrus));
+  border-color: var(--citrus-deep);
+}
+.legend-dot.had {
+  background: var(--bg-soft);
+  position: relative;
+}
+.legend-dot.had::after {
+  content: ''; position: absolute;
+  top: 50%; left: 10%; right: 10%;
+  height: 1.5px; background: var(--crimson);
+}
+
+/* Tap hint */
+.hint {
+  text-align: center;
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+/* Footer ornament */
+.ornament {
+  text-align: center;
+  margin-top: 32px;
+  color: var(--ink-faint);
+  font-size: 14px;
+  letter-spacing: 0.5em;
+}
+
+/* Reset link */
+.reset-row {
+  text-align: center;
+  margin-top: 24px;
+}
+.reset {
+  background: none;
+  border: none;
+  color: var(--ink-faint);
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-faint);
+  text-underline-offset: 3px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  max-width: 80%;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.day.popping { animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header>
+  <div class="eyebrow">A Daily Practice</div>
+  <h1>Sweet <span class="amp">&amp;</span> Free</h1>
+  <div class="subtitle">no added sugar, one day at a time</div>
+</header>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-value" id="statStreak">0</div>
+    <div class="stat-label">Streak</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-value" id="statMonth">0</div>
+    <div class="stat-label">This Month</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-value" id="statTotal">0</div>
+    <div class="stat-label">All Time</div>
+  </div>
+</section>
+
+<div class="month-nav">
+  <button class="nav-btn" id="prevMonth" aria-label="Previous month">‹</button>
+  <div class="month-title" id="monthTitle"></div>
+  <button class="nav-btn" id="nextMonth" aria-label="Next month">›</button>
+</div>
+
+<div class="weekdays">
+  <div class="weekday">Mon</div>
+  <div class="weekday">Tue</div>
+  <div class="weekday">Wed</div>
+  <div class="weekday">Thu</div>
+  <div class="weekday">Fri</div>
+  <div class="weekday">Sat</div>
+  <div class="weekday">Sun</div>
+</div>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-dot clear"></div>
+    <span>Sweet Free</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot had"></div>
+    <span>Had Sugar</span>
+  </div>
+</div>
+
+<div class="hint">Tap once for sweet free · twice if you slipped · thrice to clear</div>
+
+<div class="ornament">· · ✦ · ·</div>
+
+<div class="reset-row">
+  <button class="reset" id="resetBtn">Reset All Data</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'sweetFreeDay.v1';
+const state = {
+  days: {}, // 'YYYY-MM-DD' -> 'clear' | 'had'
+  viewYear: new Date().getFullYear(),
+  viewMonth: new Date().getMonth()
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state.days = JSON.parse(raw);
+  } catch (e) { state.days = {}; }
+}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.days)); } catch (e) {}
+}
+
+function pad(n) { return n.toString().padStart(2, '0'); }
+function keyFor(y, m, d) { return `${y}-${pad(m+1)}-${pad(d)}`; }
+function todayKey() {
+  const t = new Date();
+  return keyFor(t.getFullYear(), t.getMonth(), t.getDate());
+}
+function isFuture(y, m, d) {
+  const t = new Date(); t.setHours(0,0,0,0);
+  const dt = new Date(y, m, d);
+  return dt > t;
+}
+
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function render() {
+  const y = state.viewYear, m = state.viewMonth;
+  document.getElementById('monthTitle').innerHTML =
+    `<em>${monthNames[m]}</em><span class="yr">${y}</span>`;
+
+  // Calendar grid (Monday-start)
+  const firstDay = new Date(y, m, 1);
+  // getDay: 0=Sun..6=Sat → convert to 0=Mon..6=Sun
+  let startOffset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const tk = todayKey();
+
+  const cal = document.getElementById('calendar');
+  cal.innerHTML = '';
+
+  for (let i = 0; i < startOffset; i++) {
+    const d = document.createElement('div');
+    d.className = 'day empty';
+    cal.appendChild(d);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = keyFor(y, m, d);
+    const el = document.createElement('div');
+    el.className = 'day';
+    if (key === tk) el.classList.add('today');
+    if (isFuture(y, m, d)) el.classList.add('future');
+    const state_ = state.days[key];
+    if (state_ === 'clear') el.classList.add('clear');
+    if (state_ === 'had') el.classList.add('had');
+    el.dataset.key = key;
+    el.innerHTML = `<span>${d}</span>` + (state_ === 'clear' ? '<span class="day-glyph">✦</span>' : '');
+    el.addEventListener('click', onDayClick);
+    cal.appendChild(el);
+  }
+
+  // Disable next month button if viewing current month
+  const now = new Date();
+  const isCurrentOrFuture = (y > now.getFullYear()) || (y === now.getFullYear() && m >= now.getMonth());
+  document.getElementById('nextMonth').disabled = isCurrentOrFuture;
+
+  renderStats();
+}
+
+function onDayClick(e) {
+  const el = e.currentTarget;
+  if (el.classList.contains('empty') || el.classList.contains('future')) return;
+  const key = el.dataset.key;
+  const cur = state.days[key];
+  // Cycle: undefined → clear → had → undefined
+  if (!cur) state.days[key] = 'clear';
+  else if (cur === 'clear') state.days[key] = 'had';
+  else delete state.days[key];
+  save();
+  el.classList.add('popping');
+  setTimeout(() => el.classList.remove('popping'), 400);
+  render();
+
+  // Encouragement on milestones
+  const streak = computeStreak();
+  if (state.days[key] === 'clear') {
+    if (streak === 1) toast('A clean start. ✦');
+    else if (streak === 3) toast('Three days. The cravings begin to settle.');
+    else if (streak === 7) toast('One full week sweet free.');
+    else if (streak === 14) toast('Two weeks. The palate resets here.');
+    else if (streak === 30) toast('Thirty days. A genuine reset.');
+    else if (streak > 0 && streak % 10 === 0) toast(`${streak} days running.`);
+  }
+}
+
+function computeStreak() {
+  let streak = 0;
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  // Allow today to be either marked clear or not yet marked
+  const tk = todayKey();
+  if (state.days[tk] === 'had') return 0;
+  if (state.days[tk] !== 'clear') {
+    // Today not marked clear yet; count back from yesterday
+    d.setDate(d.getDate() - 1);
+  }
+  while (true) {
+    const k = keyFor(d.getFullYear(), d.getMonth(), d.getDate());
+    if (state.days[k] === 'clear') {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else break;
+  }
+  return streak;
+}
+
+function renderStats() {
+  document.getElementById('statStreak').textContent = computeStreak();
+  const ym = `${state.viewYear}-${pad(state.viewMonth+1)}`;
+  const monthCount = Object.entries(state.days).filter(([k,v]) => k.startsWith(ym) && v === 'clear').length;
+  document.getElementById('statMonth').textContent = monthCount;
+  const total = Object.values(state.days).filter(v => v === 'clear').length;
+  document.getElementById('statTotal').textContent = total;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+  state.viewMonth--;
+  if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
+  render();
+});
+document.getElementById('nextMonth').addEventListener('click', () => {
+  const now = new Date();
+  if (state.viewYear === now.getFullYear() && state.viewMonth >= now.getMonth()) return;
+  state.viewMonth++;
+  if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
+  render();
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Erase all your sweet-free history? This cannot be undone.')) {
+    state.days = {};
+    save();
+    render();
+    toast('Cleared. Begin again.');
+  }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
